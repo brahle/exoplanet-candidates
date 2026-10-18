@@ -16,6 +16,7 @@ positives; those findings remain explicit. Eleven additional owner visual-intere
 notes remain pending. [Findings and limits](docs/phase4-b007-b008-publication-2026-10-18.md).
 Passing the recipe does not establish a planet. Schema1.4 records unavailable
 fixed-ephemeris uncertainties and covariance explicitly; earlier schemas remain unchanged.
+Immutable evidence releases: [b007](https://github.com/brahle/exoplanet-candidates/releases/tag/phase4-scaled-b007-v0.1.0) and [b008](https://github.com/brahle/exoplanet-candidates/releases/tag/phase4-scaled-b008-v0.1.0). Both passed anonymous public-download inspection and the frozen validation suite.
 
 **Phase 4 b006:** 77 new unclassified evidence dossiers, the complete 109-signal ledger
 and 213 diagnostic images bring the catalogue to **445 dossiers**. Thirty-one new dossiers

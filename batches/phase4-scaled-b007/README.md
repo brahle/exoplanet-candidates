@@ -18,3 +18,5 @@ The survey null-control result was2/1500 initial survivors (0.133%; Wilson upper
 - [tic-342784060-s01](../../candidates/tic-342784060-s01/README.md)
 
 Reproduction tier: evidence inspection only. Exact image bytes and derived scientific JSON are public; raw numerical inputs are external. Disclosure/release dates are recorded from GitHub after the actual publication.
+
+[Immutable evidence release](https://github.com/brahle/exoplanet-candidates/releases/tag/phase4-scaled-b007-v0.1.0) · [actual publication receipt](publication-receipt.json) · [anonymous public-inspection certificate](public-evidence-certificate.json). The package includes three unchanged validation fixtures in addition to the selected batch dossiers; those fixtures are not additional candidates.

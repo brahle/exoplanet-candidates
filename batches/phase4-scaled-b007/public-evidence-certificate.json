@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "verification_kind": "public_evidence_inspection",
+  "checked_utc": "2026-10-18T21:47:32.690969+00:00",
+  "http_authentication": "none",
+  "release_url": "https://github.com/brahle/exoplanet-candidates/releases/tag/phase4-scaled-b007-v0.1.0",
+  "release_published_utc": "2026-10-18T21:46:29Z",
+  "source_commit": "501fe66df450095d624ce2093a1fa70b567e57fb",
+  "archive_sha256": "9b7f0979da3b913324d3751e28ec95901385230ca25982439db8670cba9afe23",
+  "selected_records_verified": 8,
+  "total_dossiers_validated": 11,
+  "package_format": "batch-evidence-v2",
+  "source_catalogue_count": 463,
+  "public_input_urls": [
+    "https://api.github.com/repos/brahle/exoplanet-candidates/releases/tags/phase4-scaled-b007-v0.1.0",
+    "https://github.com/brahle/exoplanet-candidates/releases/download/phase4-scaled-b007-v0.1.0/release-manifest.json",
+    "https://github.com/brahle/exoplanet-candidates/releases/download/phase4-scaled-b007-v0.1.0/phase4-scaled-b007-v0.1.0-evidence.tar.gz"
+  ],
+  "checks": [
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--frozen",
+        "--offline"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "python",
+        "scripts/catalogue.py",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "limits": [
+    "Exported evidence integrity only; no numerical rerun or scientific validity certificate.",
+    "Catalogue nonmatches do not establish discovery priority."
+  ]
+}

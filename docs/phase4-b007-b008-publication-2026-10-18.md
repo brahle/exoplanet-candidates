@@ -84,3 +84,7 @@ estimate for the post-vetting18.** Their reliability remains unmeasured. See the
 Publication receipts record actual first Git disclosure and release times
 separately. No detection date or Git author timestamp substitutes for public
 disclosure, and no scientific priority is claimed.
+
+## Immutable release receipts
+
+[b007](https://github.com/brahle/exoplanet-candidates/releases/tag/phase4-scaled-b007-v0.1.0) was published2026-10-18T21:46:29Z; [b008](https://github.com/brahle/exoplanet-candidates/releases/tag/phase4-scaled-b008-v0.1.0) at21:46:31Z. Both are immutable and pin source501fe66df450095d624ce2093a1fa70b567e57fb. Their actual public assets were downloaded without authentication, all copied/derived hashes and selected dossiers verified, and frozen offline sync/catalogue/69tests passed in each fresh package. Capsules contain8+3validation fixtures and10+3fixtures respectively; those fixtures are not new candidates. First Git disclosure remains2026-10-18T21:40:41Z. Per-batch receipts and certificates distinguish these dates and scopes.
