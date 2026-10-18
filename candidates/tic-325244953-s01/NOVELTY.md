@@ -1,0 +1,5 @@
+# Dated catalogue evidence
+
+Saved ten-source B roster checked 2026-10-18T14:58:16.962089Z. Every saved match, source coverage status, period/harmonic ratio, epoch comparison and native-TIC Gaia association is retained in [catalogues.json](evidence/catalogues.json). Stage A associations and neighbour measurements retain the registered ephemeris, which can differ from the figure ephemeris. Literature completeness and any unestablished novelty remain unresolved. No absent match is interpreted as a discovery or host-identification claim.
+
+A fresh exoplanet MCP batch check at the exact selected diagnostic period was recorded 2026-10-18T21:35:22.432267Z, using a120arcsec cone. Its complete [response](evidence/release-catalogue-check.json) includes source snapshots and known gaps. Same-TIC same-period indexed reports: 1. Such reports mark this dossier previously_reported; otherwise novelty stays unresolved. An indexed no-match never cancels adverse evidence from the broader B roster, Gaia NSS or Stage A.

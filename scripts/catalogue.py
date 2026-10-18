@@ -40,9 +40,10 @@ def validate(record, folder):
         raise ValueError("Folder, signal ID and target TIC disagree")
     s = record['signal']
     provisional = record['assessment']['disposition'] == 'unclassified_transit_like_signal'
+    missing_ephemeris = record['schema_version'] == '1.4' and s['covariance_epoch_period_d2'] is None
     for key in ('period_d', 'epoch_btjd', 'duration_h', 'depth_ppm'):
         if s[key]['error'] is None:
-            if not provisional or key in ('period_d', 'epoch_btjd'):
+            if not provisional or (key in ('period_d', 'epoch_btjd') and not missing_ephemeris):
                 raise ValueError('Unavailable uncertainty is only permitted for provisional duration/depth')
             if not any('uncertainty unavailable' in limit.lower() for limit in s['limits']):
                 raise ValueError('Unavailable uncertainty needs an explicit scientific limit')
@@ -55,13 +56,18 @@ def validate(record, folder):
     if not math.isclose(s['epoch_bjd_tdb'] - s['bjd_offset'], s['epoch_btjd']['value'], abs_tol=1e-8):
         raise ValueError("BTJD and BJD_TDB epochs disagree")
     c = s['covariance_epoch_period_d2']
-    if not math.isclose(c[0][1], c[1][0], rel_tol=1e-10, abs_tol=1e-16):
+    if missing_ephemeris:
+        if (not provisional or any(s[k]['error'] is not None for k in ('period_d', 'epoch_btjd'))
+                or not any('Ephemeris uncertainty unavailable' in limit for limit in s['limits'])):
+            raise ValueError('Unavailable ephemeris uncertainty requires a provisional record and paired null errors')
+    elif not math.isclose(c[0][1], c[1][0], rel_tol=1e-10, abs_tol=1e-16):
         raise ValueError("Ephemeris covariance is not symmetric")
-    if min(c[0][0], c[1][1]) <= 0 or c[0][0] * c[1][1] < c[0][1] ** 2:
-        raise ValueError("Ephemeris covariance is not positive semidefinite")
-    for variance, key in ((c[0][0], 'epoch_btjd'), (c[1][1], 'period_d')):
-        if not math.isclose(math.sqrt(variance), s[key]['error'], rel_tol=1e-8):
-            raise ValueError(f"{key} uncertainty and chosen covariance disagree")
+    if not missing_ephemeris:
+        if min(c[0][0], c[1][1]) <= 0 or c[0][0] * c[1][1] < c[0][1] ** 2:
+            raise ValueError("Ephemeris covariance is not positive semidefinite")
+        for variance, key in ((c[0][0], 'epoch_btjd'), (c[1][1], 'period_d')):
+            if not math.isclose(math.sqrt(variance), s[key]['error'], rel_tol=1e-8):
+                raise ValueError(f"{key} uncertainty and chosen covariance disagree")
     p = record['publication']
     if p['state'] == 'draft' and any(p.get(k) is not None for k in ('first_public_utc', 'disclosure_url', 'release_url', 'doi')):
         raise ValueError("A draft must not invent publication timestamps, releases or DOIs")

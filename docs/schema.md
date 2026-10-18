@@ -1,5 +1,14 @@
 # Dossier schema versions
 
+[Schema1.4](../schemas/candidate-1.4.schema.json) permits an explicitly unavailable
+ephemeris covariance only for unclassified fixed-hypothesis evidence records.
+Period and epoch errors must then both be null, covariance must be null, and an
+explicit ephemeris-uncertainty limit and method are required. Null is not zero.
+Errors from a different fitted ephemeris must not be attached to the displayed
+fixed hypothesis. All earlier contracts remain unchanged. Separate LEO transit
+and trapezoid fits, marginal errors and catalogue host inputs remain readable in
+the scientific evidence, without a source-qualified physical interpretation.
+
 [Schema1.3](../schemas/candidate-1.3.schema.json) adds full conditional trapezoid
 shape covariance after an exact numerical fit replay. Its duration errors have
 explicit model and noise limits; physical transit geometry is marked unfitted.
@@ -14,6 +23,8 @@ formats; their version numbers do not select the candidate contract.
 | [1.0](../schemas/candidate-1.0.schema.json) | Gaia DR3 ID is a decimal string; every measurement has a positive numerical error. Preserves the pre-run-5 contract. |
 | [1.1](../schemas/candidate-1.1.schema.json) | Gaia DR3 ID may be null when an association has not been established. Duration/depth errors may be null only for unclassified signals with an explicit unavailable-uncertainty limit. Epoch and period errors remain positive and numerical. |
 | [1.2](../schemas/candidate-1.2.schema.json) | Adds a pinned target catalogue association and host context. Stellar parameters explicitly belong to the catalogue aperture target; the physical host and dilution remain unresolved. Preserves the 1.1 shape/ephemeris semantics. |
+| [1.3](../schemas/candidate-1.3.schema.json) | Adds full conditional shape covariance after an exact fit replay. |
+| [1.4](../schemas/candidate-1.4.schema.json) | Fixed diagnostic period/epoch errors and covariance may be unavailable together, only for unclassified records with explicit limits. Earlier measurement and host extensions are not silently inferred. |
 
 [candidate.schema.json](../schemas/candidate.schema.json) dispatches to either known
 version. The repository validator resolves these references from checked-in files

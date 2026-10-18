@@ -1,5 +1,12 @@
 # Progressive batch publication
 
+Final LEO batches use the explicit `leo-evidence-v1` ledger adapter in
+`export_leo_batch.py`. It conserves every registered row, exports every complete
+recipe pass (including adverse source reports), verifies original figure bindings
+and retains the unclassified evidence-inspection tier. It does not fabricate the
+older reusable-verifier assessments or owner notes. Schema1.4 explicitly records
+missing fixed-ephemeris errors/covariance. Legacy batch exports keep their own rules.
+
 One registered intake batch maps to one immutable `batches/phase4-scaled-bNN/`
 ledger. Stable signal IDs come from the survey registry; several signals may share
 a TIC. Pipeline completion and scientific classification are separate.

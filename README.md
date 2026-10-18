@@ -6,6 +6,17 @@ Progressive survey batches use [terminal ledgers and deliberate signal amendment
 An entry is an attributable research record; its presence here does not establish a planet,
 scientific priority or an official TESS designation.
 
+**Phase 4 b007 and b008:** [b007](batches/phase4-scaled-b007/README.md) adds eight
+unclassified evidence dossiers and [b008](batches/phase4-scaled-b008/README.md)
+adds ten, bringing the catalogue to **463 dossiers**. The complete 300-signal
+ledger retains 266 failed recipe checks, 14 not-run cases and two incomplete
+pixel cases, alongside the 18 full LEO recipe passes and 72 diagnostic images.
+Five signals are already reported by Eumemic, including three it labels false
+positives; those findings remain explicit. Eleven additional owner visual-interest
+notes remain pending. [Findings and limits](docs/phase4-b007-b008-publication-2026-10-18.md).
+Passing the recipe does not establish a planet. Schema1.4 records unavailable
+fixed-ephemeris uncertainties and covariance explicitly; earlier schemas remain unchanged.
+
 **Phase 4 b006:** 77 new unclassified evidence dossiers, the complete 109-signal ledger
 and 213 diagnostic images bring the catalogue to **445 dossiers**. Thirty-one new dossiers
 carry automated descriptive warnings; individual numerical/visual concerns remain explicit.

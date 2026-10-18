@@ -41,6 +41,9 @@ def batch_records(root, batch):
     records = {r['id']: r for r in validate_records(root)}
     folder = root / 'batches' / safe_name(batch)
     outcomes = load(folder / 'outcomes.json')
+    if outcomes.get('format') == 'leo-evidence-v1':
+        from export_leo_batch import release_records
+        return release_records(root, folder, outcomes, records), len(records), folder
     rows = outcomes['outcomes']
     if (len(rows) != outcomes['count'] or len({r.get('row_id', r['signal_id']) for r in rows}) != len(rows)
             or dict(Counter(r['route'] for r in rows)) != outcomes['routes']):

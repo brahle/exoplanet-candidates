@@ -1,6 +1,6 @@
 # Source vetting
 
-283 records. This is a generated view, assessed per record. [Classification definitions](../../../docs/classification.md).
+301 records. This is a generated view, assessed per record. [Classification definitions](../../../docs/classification.md).
 
 | Signal | Period (d) | Progress | Assessment | Warning flags |
 |---|---:|---|---|---|
@@ -10,11 +10,14 @@
 | [tic-102688601-s01](../../../candidates/tic-102688601-s01/README.md) | 1.41206129 | source_vetting | unclassified | none in published screening |
 | [tic-103065229-s01](../../../candidates/tic-103065229-s01/README.md) | 3.46680914 | source_vetting | unclassified | early_prediction_imprecise |
 | [tic-103113405-s01](../../../candidates/tic-103113405-s01/README.md) | 12.05288224 | source_vetting | unclassified | none in published screening |
+| [tic-103312990-s01](../../../candidates/tic-103312990-s01/README.md) | 7.52298198 | source_vetting | unclassified | none in published screening |
+| [tic-105707450-s01](../../../candidates/tic-105707450-s01/README.md) | 1.73995923 | source_vetting | unclassified | none in published screening |
 | [tic-112216758-s01](../../../candidates/tic-112216758-s01/README.md) | 5.43915644 | source_vetting | unclassified | odd_even_conditional_tension |
 | [tic-117942905-s01](../../../candidates/tic-117942905-s01/README.md) | 0.42673903 | source_vetting | unclassified | binary_catalogue_match, odd_even |
 | [tic-118011778-s01](../../../candidates/tic-118011778-s01/README.md) | 2.87239975 | source_vetting | unclassified | odd_even_conditional_tension, scanned_secondary_uncorrected |
 | [tic-118565572-s01](../../../candidates/tic-118565572-s01/README.md) | 2.36755052 | source_vetting | unclassified | none in published screening |
 | [tic-120066309-s01](../../../candidates/tic-120066309-s01/README.md) | 5.49169699 | source_vetting | unclassified | none in published screening |
+| [tic-120517801-s01](../../../candidates/tic-120517801-s01/README.md) | 3.28229894 | source_vetting | unclassified | none in published screening |
 | [tic-122310436-s01](../../../candidates/tic-122310436-s01/README.md) | 2.59389678 | source_vetting | unclassified | none in published screening |
 | [tic-122854005-s01](../../../candidates/tic-122854005-s01/README.md) | 9.50815792 | source_vetting | unclassified | none in published screening |
 | [tic-126515701-s01](../../../candidates/tic-126515701-s01/README.md) | 2.17801905 | source_vetting | unclassified | none in published screening |
@@ -63,6 +66,7 @@
 | [tic-183638094-s01](../../../candidates/tic-183638094-s01/README.md) | 0.74602933 | source_vetting | unclassified | odd_even_conditional_tension |
 | [tic-189304933-s01](../../../candidates/tic-189304933-s01/README.md) | 13.66880004 | source_vetting | unclassified | period_cluster_13d |
 | [tic-19439828-s01](../../../candidates/tic-19439828-s01/README.md) | 17.41349747 | source_vetting | unclassified | scanned_secondary_uncorrected |
+| [tic-19690375-s01](../../../candidates/tic-19690375-s01/README.md) | 15.90857015 | source_vetting | unclassified | none in published screening |
 | [tic-207520598-s01](../../../candidates/tic-207520598-s01/README.md) | 7.59581821 | source_vetting | unclassified | none in published screening |
 | [tic-209241947-s01](../../../candidates/tic-209241947-s01/README.md) | 12.82972049 | source_vetting | unclassified | period_cluster_13d |
 | [tic-212697777-s01](../../../candidates/tic-212697777-s01/README.md) | 3.44536028 | source_vetting | unclassified | none in published screening |
@@ -93,6 +97,7 @@
 | [tic-250185862-s01](../../../candidates/tic-250185862-s01/README.md) | 17.90569822 | source_vetting | unclassified | none in published screening |
 | [tic-253324605-s01](../../../candidates/tic-253324605-s01/README.md) | 0.97625288 | source_vetting | unclassified | none in published screening |
 | [tic-25433569-s01](../../../candidates/tic-25433569-s01/README.md) | 21.79465943 | source_vetting | unclassified | none in published screening |
+| [tic-254534928-s01](../../../candidates/tic-254534928-s01/README.md) | 8.10134600 | source_vetting | unclassified | none in published screening |
 | [tic-258714787-s01](../../../candidates/tic-258714787-s01/README.md) | 0.82197304 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-258927155-s01](../../../candidates/tic-258927155-s01/README.md) | 3.90581101 | source_vetting | unclassified | none in published screening |
 | [tic-260014457-s01](../../../candidates/tic-260014457-s01/README.md) | 2.65394847 | source_vetting | unclassified | scanned_secondary_uncorrected |
@@ -146,6 +151,7 @@
 | [tic-305013321-s01](../../../candidates/tic-305013321-s01/README.md) | 1.08589399 | source_vetting | unclassified | none in published screening |
 | [tic-305328578-s01](../../../candidates/tic-305328578-s01/README.md) | 4.50848687 | source_vetting | unclassified | none in published screening |
 | [tic-30672525-s01](../../../candidates/tic-30672525-s01/README.md) | 7.86657161 | source_vetting | unclassified | none in published screening |
+| [tic-307256352-s01](../../../candidates/tic-307256352-s01/README.md) | 1.30950395 | source_vetting | unclassified | binary_catalogue_match |
 | [tic-307763824-s01](../../../candidates/tic-307763824-s01/README.md) | 1.98870636 | source_vetting | unclassified | none in published screening |
 | [tic-308206159-s01](../../../candidates/tic-308206159-s01/README.md) | 1.27481188 | source_vetting | unclassified | scanned_secondary_uncorrected, weak_qualified_sector_dip |
 | [tic-308965585-s01](../../../candidates/tic-308965585-s01/README.md) | 12.65596707 | source_vetting | unclassified | period_cluster_13d |
@@ -166,6 +172,7 @@
 | [tic-324502628-s01](../../../candidates/tic-324502628-s01/README.md) | 3.09378576 | source_vetting | unclassified | none in published screening |
 | [tic-324750742-s01](../../../candidates/tic-324750742-s01/README.md) | 1.02662764 | source_vetting | unclassified | none in published screening |
 | [tic-324977445-s01](../../../candidates/tic-324977445-s01/README.md) | 2.92589246 | source_vetting | unclassified | weak_qualified_sector_dip |
+| [tic-325244953-s01](../../../candidates/tic-325244953-s01/README.md) | 1.57110149 | source_vetting | unclassified | binary_catalogue_match, external_adverse_report |
 | [tic-326018418-s01](../../../candidates/tic-326018418-s01/README.md) | 1.24237603 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-327847776-s01](../../../candidates/tic-327847776-s01/README.md) | 14.26249642 | source_vetting | unclassified | none in published screening |
 | [tic-329262690-s01](../../../candidates/tic-329262690-s01/README.md) | 5.43887474 | source_vetting | unclassified | none in published screening |
@@ -179,6 +186,9 @@
 | [tic-339037794-s01](../../../candidates/tic-339037794-s01/README.md) | 5.72289677 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-340155480-s01](../../../candidates/tic-340155480-s01/README.md) | 0.94561499 | source_vetting | unclassified | none in published screening |
 | [tic-34156876-s01](../../../candidates/tic-34156876-s01/README.md) | 42.96059364 | source_vetting | unclassified | none in published screening |
+| [tic-342784060-s01](../../../candidates/tic-342784060-s01/README.md) | 54.56179318 | source_vetting | unclassified | none in published screening |
+| [tic-342784073-s01](../../../candidates/tic-342784073-s01/README.md) | 54.56184572 | source_vetting | unclassified | none in published screening |
+| [tic-349897758-s01](../../../candidates/tic-349897758-s01/README.md) | 10.28163618 | source_vetting | unclassified | none in published screening |
 | [tic-356342689-s01](../../../candidates/tic-356342689-s01/README.md) | 1.08001669 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-35792159-s01](../../../candidates/tic-35792159-s01/README.md) | 1.48606678 | source_vetting | unclassified | none in published screening |
 | [tic-358231727-s01](../../../candidates/tic-358231727-s01/README.md) | 12.97574537 | source_vetting | unclassified | no_saved_pixel_competitor, period_cluster_13d, weak_qualified_sector_dip |
@@ -198,10 +208,13 @@
 | [tic-386460347-s01](../../../candidates/tic-386460347-s01/README.md) | 2.16685633 | source_vetting | unclassified | none in published screening |
 | [tic-390719318-s01](../../../candidates/tic-390719318-s01/README.md) | 3.88927641 | source_vetting | unclassified | none in published screening |
 | [tic-3919594-s01](../../../candidates/tic-3919594-s01/README.md) | 3.72609647 | source_vetting | unclassified | none in published screening |
+| [tic-394670489-s01](../../../candidates/tic-394670489-s01/README.md) | 6.66939343 | source_vetting | unclassified | none in published screening |
 | [tic-401235612-s01](../../../candidates/tic-401235612-s01/README.md) | 3.20904685 | source_vetting | unclassified | none in published screening |
 | [tic-403020080-s01](../../../candidates/tic-403020080-s01/README.md) | 2.00684520 | source_vetting | unclassified | none in published screening |
 | [tic-403410606-s01](../../../candidates/tic-403410606-s01/README.md) | 2.11493360 | source_vetting | unclassified | none in published screening |
 | [tic-403412642-s01](../../../candidates/tic-403412642-s01/README.md) | 0.82196601 | source_vetting | unclassified | scanned_secondary_uncorrected |
+| [tic-407263232-s01](../../../candidates/tic-407263232-s01/README.md) | 3.61293136 | source_vetting | unclassified | none in published screening |
+| [tic-410395660-s01](../../../candidates/tic-410395660-s01/README.md) | 11.19443297 | source_vetting | unclassified | binary_catalogue_match |
 | [tic-410964536-s01](../../../candidates/tic-410964536-s01/README.md) | 4.25359646 | source_vetting | unclassified | none in published screening |
 | [tic-412085611-s01](../../../candidates/tic-412085611-s01/README.md) | 10.75806727 | source_vetting | unclassified | none in published screening |
 | [tic-414182199-s01](../../../candidates/tic-414182199-s01/README.md) | 3.62087087 | source_vetting | unclassified | odd_even_conditional_tension |
@@ -212,6 +225,7 @@
 | [tic-424953208-s01](../../../candidates/tic-424953208-s01/README.md) | 2.11081536 | source_vetting | unclassified | none in published screening |
 | [tic-42504271-s01](../../../candidates/tic-42504271-s01/README.md) | 5.01846909 | source_vetting | unclassified | none in published screening |
 | [tic-425933702-s01](../../../candidates/tic-425933702-s01/README.md) | 12.93962926 | source_vetting | unclassified | period_cluster_13d, weak_qualified_sector_dip |
+| [tic-425944720-s01](../../../candidates/tic-425944720-s01/README.md) | 12.46381485 | source_vetting | unclassified | external_adverse_report |
 | [tic-427018486-s01](../../../candidates/tic-427018486-s01/README.md) | 4.81631681 | source_vetting | unclassified | none in published screening |
 | [tic-432744925-s01](../../../candidates/tic-432744925-s01/README.md) | 12.97768264 | source_vetting | unclassified | odd_even_conditional_tension, period_cluster_13d |
 | [tic-434490698-s01](../../../candidates/tic-434490698-s01/README.md) | 4.63226142 | source_vetting | unclassified | none in published screening |
@@ -227,6 +241,7 @@
 | [tic-448997364-s01](../../../candidates/tic-448997364-s01/README.md) | 9.65132224 | source_vetting | unclassified | none in published screening |
 | [tic-450359301-s01](../../../candidates/tic-450359301-s01/README.md) | 16.87057463 | source_vetting | unclassified | none in published screening |
 | [tic-450368185-s01](../../../candidates/tic-450368185-s01/README.md) | 5.37908084 | source_vetting | unclassified | none in published screening |
+| [tic-451110676-s01](../../../candidates/tic-451110676-s01/README.md) | 8.20985559 | source_vetting | unclassified | external_adverse_report |
 | [tic-451392699-s01](../../../candidates/tic-451392699-s01/README.md) | 1.55362807 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-451769585-s01](../../../candidates/tic-451769585-s01/README.md) | 20.92033603 | source_vetting | unclassified | none in published screening |
 | [tic-451995827-s01](../../../candidates/tic-451995827-s01/README.md) | 8.80711349 | source_vetting | unclassified | none in published screening |
@@ -264,6 +279,7 @@
 | [tic-469671949-s01](../../../candidates/tic-469671949-s01/README.md) | 19.88751146 | source_vetting | unclassified | odd_even_conditional_tension |
 | [tic-47954306-s01](../../../candidates/tic-47954306-s01/README.md) | 6.75052131 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-4845986-s01](../../../candidates/tic-4845986-s01/README.md) | 5.92476896 | source_vetting | unclassified | none in published screening |
+| [tic-50864079-s01](../../../candidates/tic-50864079-s01/README.md) | 5.73639339 | source_vetting | unclassified | none in published screening |
 | [tic-50893224-s01](../../../candidates/tic-50893224-s01/README.md) | 2.21035410 | source_vetting | unclassified | none in published screening |
 | [tic-5364989-s01](../../../candidates/tic-5364989-s01/README.md) | 22.90669179 | source_vetting | unclassified | none in published screening |
 | [tic-53689599-s01](../../../candidates/tic-53689599-s01/README.md) | 9.44912016 | source_vetting | unclassified | none in published screening |
@@ -281,6 +297,8 @@
 | [tic-79508759-s01](../../../candidates/tic-79508759-s01/README.md) | 2.52947715 | source_vetting | unclassified | odd_even_conditional_tension |
 | [tic-79810298-s01](../../../candidates/tic-79810298-s01/README.md) | 0.87270875 | source_vetting | unclassified | odd_even_conditional_tension |
 | [tic-82697585-s01](../../../candidates/tic-82697585-s01/README.md) | 28.68634602 | source_vetting | unclassified | none in published screening |
+| [tic-83286677-s01](../../../candidates/tic-83286677-s01/README.md) | 18.16350729 | source_vetting | unclassified | none in published screening |
+| [tic-83494724-s01](../../../candidates/tic-83494724-s01/README.md) | 1.46819181 | source_vetting | unclassified | none in published screening |
 | [tic-84508166-s01](../../../candidates/tic-84508166-s01/README.md) | 2.08338094 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-89743317-s01](../../../candidates/tic-89743317-s01/README.md) | 1.51263790 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-91474214-s01](../../../candidates/tic-91474214-s01/README.md) | 1.98542134 | source_vetting | unclassified | odd_even_conditional_tension, weak_qualified_sector_dip |
