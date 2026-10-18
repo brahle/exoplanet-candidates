@@ -23,3 +23,26 @@
 - [Page 19: candidates 433–445](page-19.md)
 
 [Methods and rendering](../docs/diagnostic-figures.md).
+
+## Final LEO views: b007 and b008
+
+These18 unclassified dossiers provide four unchanged final-packet views each. They use a different diagnostic workflow from the older five-panel overviews. Source, clock and reliability qualifications remain unresolved.
+
+- [tic-103312990-s01: four views](../candidates/tic-103312990-s01/README.md) (b007)
+- [tic-105707450-s01: four views](../candidates/tic-105707450-s01/README.md) (b007)
+- [tic-120517801-s01: four views](../candidates/tic-120517801-s01/README.md) (b007)
+- [tic-307256352-s01: four views](../candidates/tic-307256352-s01/README.md) (b007)
+- [tic-325244953-s01: four views](../candidates/tic-325244953-s01/README.md) (b007)
+- [tic-342784060-s01: four views](../candidates/tic-342784060-s01/README.md) (b007)
+- [tic-425944720-s01: four views](../candidates/tic-425944720-s01/README.md) (b007)
+- [tic-83286677-s01: four views](../candidates/tic-83286677-s01/README.md) (b007)
+- [tic-19690375-s01: four views](../candidates/tic-19690375-s01/README.md) (b008)
+- [tic-254534928-s01: four views](../candidates/tic-254534928-s01/README.md) (b008)
+- [tic-342784073-s01: four views](../candidates/tic-342784073-s01/README.md) (b008)
+- [tic-349897758-s01: four views](../candidates/tic-349897758-s01/README.md) (b008)
+- [tic-394670489-s01: four views](../candidates/tic-394670489-s01/README.md) (b008)
+- [tic-407263232-s01: four views](../candidates/tic-407263232-s01/README.md) (b008)
+- [tic-410395660-s01: four views](../candidates/tic-410395660-s01/README.md) (b008)
+- [tic-451110676-s01: four views](../candidates/tic-451110676-s01/README.md) (b008)
+- [tic-50864079-s01: four views](../candidates/tic-50864079-s01/README.md) (b008)
+- [tic-83494724-s01: four views](../candidates/tic-83494724-s01/README.md) (b008)
