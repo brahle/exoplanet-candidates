@@ -19972,15 +19972,15 @@
   {
     "schema_version": "1.2",
     "id": "tic-463186778-s01",
-    "version": "0.2.3",
+    "version": "0.3.0",
     "title": "TIC 463186778: a provisional 3.63694118-day signal",
     "assessment": {
-      "disposition": "unclassified_transit_like_signal",
+      "disposition": "false_positive",
       "source_localisation": {
-        "status": "unresolved",
-        "reason": "No calibrated physical-host attribution; FITS target identity identifies the aperture only.",
+        "status": "contradicted",
+        "reason": "Difference-image centroids in sectors 10, 37, 63 lie on published EB TIC 463186858, more than 3 pixels from this target; see evidence/source-attribution.json.",
         "evidence": [
-          "inputs.json"
+          "evidence/source-attribution.json"
         ]
       },
       "timing_consistency": {
@@ -19993,17 +19993,17 @@
       }
     },
     "novelty": {
-      "status": "no_match_in_checked_sources",
-      "checked_utc": "2026-10-14T22:20:56.261093+00:00",
+      "status": "previously_reported",
+      "checked_utc": "2026-12-09T11:42:16Z",
       "evidence": [
         "evidence/catalogue-check.json",
         "evidence/direct-catalogue-hypotheses.json",
-        "NOVELTY.md"
+        "NOVELTY.md",
+        "evidence/source-attribution.json"
       ],
       "limits": [
-        "No match in listed snapshots, not established discovery priority.",
-        "Unindexed literature and catalogue completeness remain unresolved.",
-        "Coordinates are static; nearby-source exclusion and proper-motion reconciliation remain incomplete."
+        "The eclipses belong to a published eclipsing binary on a neighbouring TIC.",
+        "Earlier dated no-match checks remain historical evidence."
       ]
     },
     "publication": {

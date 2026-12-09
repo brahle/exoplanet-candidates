@@ -10,7 +10,8 @@
       "physical_vetting": 3
     },
     "scientific_assessment": {
-      "unclassified": 463
+      "unclassified": 462,
+      "false_positive": 1
     },
     "initial_screen_all": {
       "warnings": 240,
@@ -18,7 +19,7 @@
       "incomplete": 183
     },
     "initial_screen_without_prior_reports": {
-      "warnings": 232,
+      "warnings": 231,
       "no_initial_warnings": 33,
       "incomplete": 177
     },
@@ -18341,10 +18342,12 @@
         }
       },
       "scientific_assessment": {
-        "status": "unclassified",
+        "status": "false_positive",
         "planet_probability": null,
-        "basis": "Fresh signed diagnostics and aperture centroid checks; physical host, timing qualification and planetary interpretation remain unresolved.",
-        "review_evidence": []
+        "basis": "Reviewed pixel attribution places the dips on a neighbouring published eclipsing binary.",
+        "review_evidence": [
+          "evidence/source-attribution.json"
+        ]
       },
       "initial_screen": {
         "outcome": "warnings",
@@ -18354,7 +18357,6 @@
         "scanned_secondary_uncorrected"
       ],
       "open_requirements": [
-        "calibrated_source_attribution",
         "timing_consistency",
         "qualified_physical_scenarios",
         "astrophysical_FPP_NFPP",
@@ -18366,9 +18368,13 @@
         {
           "path": "evidence/vetting-findings.json",
           "sha256": "74c6d903c535914e23a042167020cb9b8b887c69cde8197668a933607821ba33"
+        },
+        {
+          "path": "evidence/source-attribution.json",
+          "sha256": "ec09d369774b84c4a4fe28f6b5c2bac13a45d42ba8627e373582307c7104a0e4"
         }
       ],
-      "novelty": "no_match_in_checked_sources",
+      "novelty": "previously_reported",
       "period_d": 3.636941177998765,
       "path": "candidates/tic-463186778-s01/README.md"
     },

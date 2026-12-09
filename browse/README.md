@@ -15,12 +15,12 @@ Each signal appears in exactly one cell. A stage records work started, not tests
 | [queue](process/queue/README.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [screening](process/screening/README.md) | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
 | [screened](process/screened/README.md) | 137 | 0 | 0 | 0 | 0 | 0 | 0 | 137 |
-| [source vetting](process/source-vetting/README.md) | 301 | 0 | 0 | 0 | 0 | 0 | 0 | 301 |
+| [source vetting](process/source-vetting/README.md) | 300 | 0 | 0 | 1 | 0 | 0 | 0 | 301 |
 | [physical vetting](process/physical-vetting/README.md) | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | [followup](process/followup/README.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [validation](process/validation/README.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [confirmation](process/confirmation/README.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Total | 463 | 0 | 0 | 0 | 0 | 0 | 0 | 463 |
+| Total | 462 | 0 | 0 | 1 | 0 | 0 | 0 | 463 |
 
 0 dossiers lack a vetting record and are excluded from this table.
 
@@ -36,10 +36,10 @@ Each signal appears in exactly one cell. A stage records work started, not tests
 | [followup](process/followup/README.md) | 0 |
 | [validation](process/validation/README.md) | 0 |
 | [confirmation](process/confirmation/README.md) | 0 |
-| [unclassified](assessment/unclassified/README.md) | 463 |
+| [unclassified](assessment/unclassified/README.md) | 462 |
 | [candidate](assessment/candidate/README.md) | 0 |
 | [likely planet](assessment/likely-planet/README.md) | 0 |
-| [false positive](assessment/false-positive/README.md) | 0 |
+| [false positive](assessment/false-positive/README.md) | 1 |
 | [validated planet](assessment/validated-planet/README.md) | 0 |
 | [confirmed planet](assessment/confirmed-planet/README.md) | 0 |
 | [known signal](assessment/known-signal/README.md) | 0 |
@@ -48,7 +48,7 @@ Each signal appears in exactly one cell. A stage records work started, not tests
 | [incomplete](initial-screen/incomplete/README.md) | 183 |
 | [Follow-up shortlist without published warnings](shortlist/README.md) | 30 |
 | [Current warning flags](warnings/README.md) | 256 |
-| [Previously reported](previously-reported/README.md) | 21 |
+| [Previously reported](previously-reported/README.md) | 22 |
 
 ## Outstanding work
 
@@ -56,7 +56,7 @@ These overlapping views come directly from each record’s `open_requirements`. 
 
 | Work needed | Records |
 |---|---:|
-| [Source attribution](needs/source-attribution/README.md) | 463 |
+| [Source attribution](needs/source-attribution/README.md) | 462 |
 | [Transit timing](needs/timing/README.md) | 463 |
 | [Physical alternatives and blends](needs/physical-alternatives/README.md) | 463 |
 | [Search reliability](needs/reliability/README.md) | 463 |

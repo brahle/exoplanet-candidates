@@ -1,6 +1,6 @@
 # Source attribution
 
-463 records have an explicit open requirement in this category. These folders overlap and do not rank planet likelihood. [Classification definitions](../../../docs/classification.md).
+462 records have an explicit open requirement in this category. These folders overlap and do not rank planet likelihood. [Classification definitions](../../../docs/classification.md).
 
 | Signal | Period (d) | Progress | Assessment | Warning flags | Open requirements |
 |---|---:|---|---|---|---|
@@ -402,7 +402,6 @@
 | [tic-460125662-s01](../../../candidates/tic-460125662-s01/README.md) | 1.90308005 | source_vetting | unclassified | none in published screening | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review, complete_binary_variable_catalogue_coverage |
 | [tic-460225650-s01](../../../candidates/tic-460225650-s01/README.md) | 3.92380547 | source_vetting | unclassified | none in published screening | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review, complete_binary_variable_catalogue_coverage |
 | [tic-460715902-s01](../../../candidates/tic-460715902-s01/README.md) | 3.85754555 | source_vetting | unclassified | none in published screening | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review, complete_binary_variable_catalogue_coverage |
-| [tic-463186778-s01](../../../candidates/tic-463186778-s01/README.md) | 3.63694118 | source_vetting | unclassified | scanned_secondary_uncorrected | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review, complete_binary_variable_catalogue_coverage |
 | [tic-463306990-s01](../../../candidates/tic-463306990-s01/README.md) | 14.52492893 | source_vetting | unclassified | none in published screening | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review, complete_binary_variable_catalogue_coverage |
 | [tic-463538362-s01](../../../candidates/tic-463538362-s01/README.md) | 1.46719874 | screened | unclassified | nine_phase_scan_uncorrected, phase_half_secondary | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review |
 | [tic-463795380-s01](../../../candidates/tic-463795380-s01/README.md) | 1.79533628 | source_vetting | unclassified | scanned_secondary_uncorrected | calibrated_source_attribution, timing_consistency, qualified_physical_scenarios, astrophysical_FPP_NFPP, full_search_reliability, scientific_classification_review, complete_binary_variable_catalogue_coverage |

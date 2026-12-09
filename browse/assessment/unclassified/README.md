@@ -1,6 +1,6 @@
 # Unclassified
 
-463 records. This is a generated view, assessed per record. [Classification definitions](../../../docs/classification.md).
+462 records. This is a generated view, assessed per record. [Classification definitions](../../../docs/classification.md).
 
 | Signal | Period (d) | Progress | Assessment | Warning flags |
 |---|---:|---|---|---|
@@ -402,7 +402,6 @@
 | [tic-460125662-s01](../../../candidates/tic-460125662-s01/README.md) | 1.90308005 | source_vetting | unclassified | none in published screening |
 | [tic-460225650-s01](../../../candidates/tic-460225650-s01/README.md) | 3.92380547 | source_vetting | unclassified | none in published screening |
 | [tic-460715902-s01](../../../candidates/tic-460715902-s01/README.md) | 3.85754555 | source_vetting | unclassified | none in published screening |
-| [tic-463186778-s01](../../../candidates/tic-463186778-s01/README.md) | 3.63694118 | source_vetting | unclassified | scanned_secondary_uncorrected |
 | [tic-463306990-s01](../../../candidates/tic-463306990-s01/README.md) | 14.52492893 | source_vetting | unclassified | none in published screening |
 | [tic-463538362-s01](../../../candidates/tic-463538362-s01/README.md) | 1.46719874 | screened | unclassified | nine_phase_scan_uncorrected, phase_half_secondary |
 | [tic-463795380-s01](../../../candidates/tic-463795380-s01/README.md) | 1.79533628 | source_vetting | unclassified | scanned_secondary_uncorrected |
