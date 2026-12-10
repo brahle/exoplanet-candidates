@@ -300,6 +300,9 @@ class SourceAttribution(unittest.TestCase):
             self.assertFalse((root / 'batches' / AMEND).exists())
             self.assertEqual(sorted(p.name for p in folder.parent.iterdir()), [SID])
             self.assertTrue(r.record_attribution(root, AMEND, RELEASED, path, SID)['updated'])
+            (root / '.source-attribution-staging').mkdir()
+            with self.assertRaisesRegex(ValueError, 'Unfinished amendment'):
+                r.record_attribution(root, AMEND, RELEASED, path, SID)
 
     def test_unlocated_changed_or_private_inputs_are_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

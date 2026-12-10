@@ -223,6 +223,10 @@ def record_attribution(root, batch, amends, path, signal_id):
         'schema_version': 1, 'format': FORMAT, 'reviews': []}
     folder = root / 'candidates' / signal_id
     evidence = folder / EVIDENCE
+    # Outside candidates/, so catalogue.records() never sees a half-swapped copy.
+    staging = root / '.source-attribution-staging'
+    if staging.exists():
+        raise ValueError('Unfinished amendment requires recovery before retrying')
     previous_root = catalogue.ROOT
     try:
         catalogue.ROOT = root
@@ -292,11 +296,7 @@ def record_attribution(root, batch, amends, path, signal_id):
                       f'preserved; version {record["version"]} archived under {prior}.'})
         catalogue.schema_validator().validate(updated)
 
-        # Outside candidates/, so catalogue.records() never sees a half-swapped copy.
-        staging = root / '.source-attribution-staging'
         replacement, backup = staging / 'new' / signal_id, staging / 'previous' / signal_id
-        if staging.exists():
-            raise ValueError('Unfinished amendment requires recovery before retrying')
         replacement.parent.mkdir(parents=True); backup.parent.mkdir()
         old_sources = {f['path']: f['source_sha256'] for f in load(folder / 'evidence-manifest.json')['files']
                        if 'source_sha256' in f}
