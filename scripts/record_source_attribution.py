@@ -26,6 +26,20 @@ def review_identity(review):
                                      allow_nan=False).encode()).hexdigest()
 
 
+def scientific_digest(folder, version):
+    """Everything a later disclosure/release receipt may not change."""
+    record = load(folder / 'candidate.json')
+    cut = next(i for i, h in enumerate(record['history']) if h['version'] == version) + 1
+    body = {'record': {k: v for k, v in record.items() if k not in {'version', 'history', 'publication'}},
+            'history': record['history'][:cut],
+            'publication': {k: v for k, v in record['publication'].items()
+                            if k not in {'state', 'release_url', 'doi'}},
+            'files': {f['path']: f['sha256'] for f in load(folder / 'evidence-manifest.json')['files']
+                      if f['path'] not in {'candidate.json', 'publication-receipt.json'}}}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'),
+                                     allow_nan=False).encode()).hexdigest()
+
+
 def checked_attribution(path):
     manifest = load(path.parent / 'manifest.json')
     if (manifest.get('ok') is not True or manifest['command'] != 'vet-eb-pixel-attribution'
@@ -173,7 +187,9 @@ def release_records(root, folder, outcomes, records):
                 or sha(dossier / EVIDENCE) != row['evidence_sha256']
                 or sha(catalogue.inside(dossier, row['prior_dossier'] + '/evidence-manifest.json'))
                 != row['previous_manifest_sha256']
-                or record['version'].rsplit('.', 1)[0] != row['version'].rsplit('.', 1)[0]):
+                or record['version'].rsplit('.', 1)[0] != row['version'].rsplit('.', 1)[0]
+                or record['publication']['first_public_utc'] != row['first_public_utc']
+                or scientific_digest(dossier, row['version']) != row['scientific_sha256']):
             raise ValueError('Amended dossier differs from its amendment ledger')
         if (review['disposition'] != record['assessment']['disposition'] or
                 review['publication_tier'] != 'evidence_inspection' or
@@ -276,71 +292,93 @@ def record_attribution(root, batch, amends, path, signal_id):
                       f'preserved; version {record["version"]} archived under {prior}.'})
         catalogue.schema_validator().validate(updated)
 
-        replacement = folder.with_name('.' + signal_id + '-attribution')
-        backup = folder.with_name('.' + signal_id + '-previous')
-        if replacement.exists() or backup.exists():
+        # Outside candidates/, so catalogue.records() never sees a half-swapped copy.
+        staging = root / '.source-attribution-staging'
+        replacement, backup = staging / 'new' / signal_id, staging / 'previous' / signal_id
+        if staging.exists():
             raise ValueError('Unfinished amendment requires recovery before retrying')
+        replacement.parent.mkdir(parents=True); backup.parent.mkdir()
         old_sources = {f['path']: f['source_sha256'] for f in load(folder / 'evidence-manifest.json')['files']
                        if 'source_sha256' in f}
-        shutil.copytree(folder, replacement)
-        shutil.copytree(folder, replacement / prior)
-        write(replacement / 'candidate.json', updated)
-        write(replacement / EVIDENCE, payload)
-        vetting_path = replacement / 'vetting.json'
-        if vetting_path.exists():
-            vetting = load(vetting_path)
-            vetting['scientific_assessment'].update(
-                status='false_positive', planet_probability=None,
-                basis='Reviewed pixel attribution places the dips on a neighbouring published '
-                      'eclipsing binary.',
-                review_evidence=[EVIDENCE])
-            vetting['open_requirements'] = [r for r in vetting['open_requirements']
-                                            if r != 'calibrated_source_attribution']
-            vetting['evidence'].append({'path': EVIDENCE, 'sha256': sha(replacement / EVIDENCE)})
-            write(vetting_path, vetting)
-        text = summary_text(payload)
-        novelty = replacement / 'NOVELTY.md'
-        novelty.write_text('# Dated source review\n\n' + text +
-                           '## Earlier dated checks (superseded current status)\n\n' + novelty.read_text())
-        readme = replacement / 'README.md'
-        original = readme.read_text()
-        split = original.find('\n\n')
-        readme.write_text(original[:split] + '\n\n' + text +
-                          f'The remaining text is from version {record["version"]}: its measurements stand, '
-                          'its classification is superseded above.' + original[split:])
-        sources = dict(old_sources)
-        sources.update({f'{prior}/{name}': digest for name, digest in old_sources.items()})
-        seal(replacement, sources, signal_id)
-        folder.rename(backup)
         try:
-            replacement.rename(folder)
-            catalogue.validate(load(folder / 'candidate.json'), folder)
+            shutil.copytree(folder, replacement)
+            shutil.copytree(folder, replacement / prior)
+            write(replacement / 'candidate.json', updated)
+            write(replacement / EVIDENCE, payload)
+            vetting_path = replacement / 'vetting.json'
+            if vetting_path.exists():
+                vetting = load(vetting_path)
+                vetting['scientific_assessment'].update(
+                    status='false_positive', planet_probability=None,
+                    basis='Reviewed pixel attribution places the dips on a neighbouring published '
+                          'eclipsing binary.',
+                    review_evidence=[EVIDENCE])
+                vetting['open_requirements'] = [r for r in vetting['open_requirements']
+                                                if r != 'calibrated_source_attribution']
+                vetting['evidence'].append({'path': EVIDENCE, 'sha256': sha(replacement / EVIDENCE)})
+                write(vetting_path, vetting)
+            text = summary_text(payload)
+            novelty = replacement / 'NOVELTY.md'
+            novelty.write_text('# Dated source review\n\n' + text +
+                               '## Earlier dated checks (superseded current status)\n\n' + novelty.read_text())
+            readme = replacement / 'README.md'
+            original = readme.read_text()
+            split = original.find('\n\n')
+            readme.write_text(original[:split] + '\n\n' + text +
+                              f'The remaining text is from version {record["version"]}: its measurements stand, '
+                              'its classification is superseded above.' + original[split:])
+            sources = dict(old_sources)
+            sources.update({f'{prior}/{name}': digest for name, digest in old_sources.items()})
+            seal(replacement, sources, signal_id)
         except BaseException:
-            if folder.exists():
-                folder.rename(replacement)
-            backup.rename(folder)
+            shutil.rmtree(staging, ignore_errors=True)
             raise
-        shutil.rmtree(backup)
-
         row = {'signal_id': signal_id, 'route': ROUTE, 'amends': lock, 'released_version': released_version,
                'previous_version': record['version'], 'version': updated['version'],
                'review_id': review['review_id'], 'attribution_sha256': sha(path),
                'source_run': manifest['run_id'], 'source_revision': manifest['git']['commit'],
-               'evidence_sha256': sha(evidence), 'prior_dossier': prior,
+               'evidence_sha256': sha(replacement / EVIDENCE), 'prior_dossier': prior,
                'previous_manifest_sha256': review['previous_manifest_sha256'],
-               'amended_manifest_sha256': sha(folder / 'evidence-manifest.json'),
+               'amended_manifest_sha256': sha(replacement / 'evidence-manifest.json'),
+               'scientific_sha256': scientific_digest(replacement, updated['version']),
                'first_public_utc': record['publication']['first_public_utc']}
         outcomes['outcomes'].append(row)
         outcomes.update(date=datetime.now(timezone.utc).date().isoformat(), count=len(outcomes['outcomes']),
                         routes=dict(Counter(r['route'] for r in outcomes['outcomes'])))
         reviews_doc['reviews'].append(review)
-        write(out / 'outcomes.json', outcomes)
-        write(out / 'reviews.json', reviews_doc)
-        (out / 'README.md').write_text(batch_readme(batch, outcomes['outcomes']))
-        found = catalogue.records()
-        (root / 'catalogue.json').write_bytes(catalogue.index_bytes(found))
-        from vetting import refresh
-        refresh(found, root)
+        # Keep the previous dossier and ledger bytes until every output is written.
+        written = [out / 'outcomes.json', out / 'reviews.json', out / 'README.md',
+                   root / 'catalogue.json', root / 'vetting-catalogue.json']
+        before = {p: p.read_bytes() if p.exists() else None for p in written}
+        created = not out.exists()
+        folder.rename(backup)
+        try:
+            replacement.rename(folder)
+            catalogue.validate(load(folder / 'candidate.json'), folder)
+            write(out / 'outcomes.json', outcomes)
+            write(out / 'reviews.json', reviews_doc)
+            (out / 'README.md').write_text(batch_readme(batch, outcomes['outcomes']))
+            found = catalogue.records()
+            (root / 'catalogue.json').write_bytes(catalogue.index_bytes(found))
+            from vetting import refresh
+            refresh(found, root)
+        except BaseException:
+            if folder.exists():
+                folder.rename(replacement)
+            backup.rename(folder)
+            shutil.rmtree(staging)
+            for p, data in before.items():
+                if data is None:
+                    p.unlink(missing_ok=True)
+                else:
+                    p.write_bytes(data)
+            if created and out.exists():
+                shutil.rmtree(out)
+            found = catalogue.records()
+            from vetting import refresh
+            refresh(found, root)
+            raise
+        shutil.rmtree(staging)
         return {**row, 'updated': True}
     finally:
         catalogue.ROOT = previous_root

@@ -95,6 +95,22 @@ def commit(root, message='Fixture only'):
     return git(root, 'rev-parse', 'HEAD')
 
 
+def tamper(root, folder, change):
+    record = load(folder / 'candidate.json'); change(record)
+    write(folder / 'candidate.json', record)
+    seal(folder, {f['path']: f['source_sha256'] for f in load(folder / 'evidence-manifest.json')['files']
+                  if 'source_sha256' in f})
+    write(root / 'catalogue.json', json.loads(catalogue.index_bytes(release.validate_records(root, False))))
+
+
+def package_tools(root):
+    for name in ('pyproject.toml', 'uv.lock'):
+        shutil.copy(ROOT / name, root / name)
+    shutil.copytree(ROOT / 'scripts', root / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
+    write(root / 'tests/fixture-dossiers.json', {'schema_version': 1, 'dossier_ids': [SID]})
+    (root / 'tests/test_placeholder.py').write_text('')
+
+
 def ledger_hashes(root):
     return {p.name: sha(p) for p in sorted((root / 'batches' / RELEASED).iterdir())}
 
@@ -235,6 +251,55 @@ class SourceAttribution(unittest.TestCase):
             reviews.write_text(reviews.read_text().replace('evidence_inspection', 'false_positive'))
             with self.assertRaisesRegex(ValueError, 'changed after its immutable release'):
                 release.batch_records(root, AMEND)
+
+    def test_science_or_first_disclosure_cannot_drift_after_staging(self):
+        changes = [lambda x: x['signal']['period_d'].update(value=9.0),
+                   lambda x: x['publication'].update(first_public_utc='2020-01-01T00:00:00Z')]
+        for change in changes:
+            with tempfile.TemporaryDirectory() as tmp:
+                root, folder, *_ = self.stage(Path(tmp))
+                tamper(root, folder, change)
+                with self.assertRaisesRegex(ValueError, 'differs from its amendment ledger'):
+                    release.batch_records(root, AMEND)
+
+    def test_batch_evidence_package_binds_amendment_and_rejects_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root, folder, *_ = self.stage(base)
+            package_tools(root)
+            commit(root)
+            manifest = release.prepare(root, AMEND, AMEND + '-v0.1.0', base / 'assets')
+            self.assertEqual(manifest['package_format'], 'batch-evidence-v2')
+            extracted = base / 'extracted'; extracted.mkdir()
+            packaged, _ = release.inspect_archive(base / 'assets' / (AMEND + '-v0.1.0-evidence.tar.gz'),
+                                                  manifest, manifest['asset']['sha256'], extracted)
+            self.assertFalse((packaged / 'batches' / RELEASED / 'release-manifest.json').exists())
+            tamper(root, folder, lambda x: x['signal']['period_d'].update(value=9.0))
+            commit(root, 'Drift')
+            with self.assertRaisesRegex(ValueError, 'differs from its amendment ledger'):
+                release.prepare(root, AMEND, AMEND + '-v0.1.1', base / 'assets2')
+
+    def test_interrupted_staging_restores_dossier_and_ledgers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, folder, path = fixture(Path(tmp))
+            before = {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*') if p.is_file()}
+            import vetting
+            real = vetting.refresh
+            calls = []
+
+            def failing(*args, **kwargs):
+                calls.append(1)
+                if len(calls) == 1:
+                    raise OSError('injected')
+                return real(*args, **kwargs)
+            with patch.object(vetting, 'refresh', failing), self.assertRaises(OSError):
+                r.record_attribution(root, AMEND, RELEASED, path, SID)
+            after = {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*') if p.is_file()
+                     and not p.relative_to(root).as_posix().startswith('browse/') and p.name != 'vetting-catalogue.json'}
+            self.assertEqual(after, {k: v for k, v in before.items() if k in after or not k.startswith('browse/')})
+            self.assertFalse((root / 'batches' / AMEND).exists())
+            self.assertEqual(sorted(p.name for p in folder.parent.iterdir()), [SID])
+            self.assertTrue(r.record_attribution(root, AMEND, RELEASED, path, SID)['updated'])
 
     def test_unlocated_changed_or_private_inputs_are_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -150,6 +150,10 @@ version archives the previous version unchanged under `evidence/prior-v<old>` an
 review in `evidence/source-attribution.json`. Its publication state is `disclosed` with no
 release URL until a release contains it. The sealed text describes the review, not its release
 status, so it stays correct after publication.
+The ledger also pins a digest of the amended science (all sealed files except the
+publication receipts, the record without version/history/publication bookkeeping, and the first
+disclosure), so a later edit fails `prepare` and package inspection. Staging keeps the previous
+dossier and ledger bytes until every output is written and restores them on failure.
 
 The amendment batch then follows the normal flow with its own tag (`prepare`, push,
 `record-disclosure`, draft inspection, `verify-public`, `record-release`). For an amendment,
