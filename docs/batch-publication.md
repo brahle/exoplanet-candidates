@@ -128,3 +128,32 @@ The release helpers still never publish automatically. Draft inspection, immutab
 anonymous public download/frozen-environment checks and timestamp receipts remain separate
 steps. A passed package certificate establishes evidence integrity, not a numerical rerun,
 physical host attribution or planetary validation.
+
+## Source-attribution amendments
+
+A released batch's `reviews.json` and `outcomes.json` are hash-locked by its release manifest
+and are never edited. A later review that changes a released dossier's classification, such as
+a pixel attribution of the dips to a neighbouring eclipsing binary, is staged as its own
+amendment batch:
+
+```bash
+uv run python scripts/record_source_attribution.py --root . \
+  --batch source-attribution-YYYY-MM-DD --amends released-batch \
+  --attribution /path/to/vet-eb-pixel-attribution/run/attribution.json --signal-id tic-N-sNN
+```
+
+The command checks the sealed attribution run, the reviewed dossier bytes and the released
+batch's locks. It refuses an existing released, disclosed or non-amendment batch directory.
+It writes a new review (with the released review it supersedes) and an amendment ledger
+(`format: source-attribution-amendment-v1`) bound to the release it amends. The new dossier
+version archives the previous version unchanged under `evidence/prior-v<old>` and records the
+review in `evidence/source-attribution.json`. Its publication state is `disclosed` with no
+release URL until a release contains it. The sealed text describes the review, not its release
+status, so it stays correct after publication.
+
+The amendment batch then follows the normal flow with its own tag (`prepare`, push,
+`record-disclosure`, draft inspection, `verify-public`, `record-release`). For an amendment,
+`record-disclosure` records the push that first carries the amended version and keeps the
+original first disclosure. `record-release` keeps the earlier release fields in the dossier's
+receipt under `previous_releases`. `prepare` and `record-release` refuse to give an already
+released batch a second release.

@@ -13,11 +13,15 @@ deficit; the period and all 29 saved event centres match the published ephemeris
 The record is `evidence/source-attribution.json`, sealed with the dossier.
 
 The assessment is now `false_positive` (eclipse on another star), source localisation
-`contradicted` and novelty `previously_reported`. The previous assessment and novelty
-blocks are kept in the review record; measurements, earlier history and the first
-public disclosure (2026-10-14) are unchanged, and the b003 release remains as published.
+`contradicted` and novelty `previously_reported`. Version 0.2.3 is archived unchanged under
+`evidence/prior-v0.2.3`, and the review record keeps the previous assessment and novelty.
+Measurements, earlier history and the first public disclosure (2026-10-14) are unchanged.
+The phase4-scaled-b003 ledger and its v0.1.0 release are unchanged; the new review and
+ledger are in [batches/source-attribution-2026-12-09](../batches/source-attribution-2026-12-09/README.md).
+Until a release contains version 0.3.0, the dossier is `disclosed` with no release URL.
 
 `scripts/record_source_attribution.py` stages such an amendment from a sealed
-`vet-eb-pixel-attribution` run. It refuses unverified or changed review bytes, a
-dossier that changed since the review, unlocated signals and private paths; an
-identical repeat changes nothing. It never pushes or releases.
+`vet-eb-pixel-attribution` run (see [batch publication](batch-publication.md#source-attribution-amendments)).
+It refuses unverified or changed review bytes, a dossier that changed since the review,
+unlocated signals, private paths and released batch ledgers; an identical repeat changes
+nothing. It never pushes or releases.

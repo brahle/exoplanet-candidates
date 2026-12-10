@@ -19,6 +19,10 @@ import batch_package
 from export_batch import load, seal, sha, write
 
 
+PRIOR_RELEASE_KEYS = ('release_url', 'release_published_utc', 'release_immutable',
+                      'release_source_commit', 'locked_dossier_version', 'release_api_source')
+
+
 def safe_name(value):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', value) or value in {'.', '..'}:
         raise ValueError('Unsafe batch, tag or asset name')
@@ -43,6 +47,9 @@ def batch_records(root, batch):
     outcomes = load(folder / 'outcomes.json')
     if outcomes.get('format') == 'leo-evidence-v1':
         from export_leo_batch import release_records
+        return release_records(root, folder, outcomes, records), len(records), folder
+    if outcomes.get('format') == 'source-attribution-amendment-v1':
+        from record_source_attribution import release_records
         return release_records(root, folder, outcomes, records), len(records), folder
     rows = outcomes['outcomes']
     if (len(rows) != outcomes['count'] or len({r.get('row_id', r['signal_id']) for r in rows}) != len(rows)
@@ -96,6 +103,9 @@ def prepare(root, batch, tag, output, package_format=batch_package.FORMAT):
     root = root.resolve(); tag = safe_name(tag)
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=root, text=True):
         raise ValueError('Release packaging requires a clean committed source')
+    released = root / 'batches' / safe_name(batch) / 'release-manifest.json'
+    if released.exists() and load(released)['release_tag'] != tag:
+        raise ValueError('Batch already has an immutable release; stage changes as a new amendment batch')
     records, total, folder = batch_records(root, batch)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     output.mkdir(parents=True, exist_ok=True)
@@ -263,11 +273,24 @@ def record_disclosure(root, batch, repo, commit, previous_public_commit):
         branch = load(fetch(base + '/branches/' + repository['default_branch'], work / 'branch.json'))
     if repository['private'] or branch['commit']['sha'] != commit or not repository['pushed_at']:
         raise ValueError('Expected disclosure commit is not the current public branch')
-    planned = []
+    amendment = load(folder / 'outcomes.json').get('format') == 'source-attribution-amendment-v1'
+    receipt_path = folder / 'publication-receipt.json'
+    planned, amended = [], []
     for record in records:
-        if record['publication']['state'] != 'draft':
-            continue  # First disclosure is immutable once recorded.
         path = f'candidates/{record["id"]}/candidate.json'
+        if record['publication']['state'] != 'draft':
+            # First disclosure is immutable once recorded; an amended version records its own push.
+            if amendment and not receipt_path.exists():
+                frozen = json.loads(subprocess.check_output(['git', 'show', commit + ':' + path], cwd=root, text=True))
+                if frozen != record:
+                    raise ValueError('Local dossier differs from the disclosed snapshot')
+                if previous_public_commit != 'none':
+                    earlier = subprocess.run(['git', 'show', previous_public_commit + ':' + path],
+                                             cwd=root, capture_output=True, text=True)
+                    if earlier.returncode == 0 and json.loads(earlier.stdout)['version'] == record['version']:
+                        raise ValueError('Amended version was public before the declared disclosure commit')
+                amended.append(record)
+            continue
         frozen = json.loads(subprocess.check_output(['git', 'show', commit + ':' + path], cwd=root, text=True))
         if frozen != record:
             raise ValueError('Local dossier differs from the disclosed snapshot')
@@ -294,13 +317,17 @@ def record_disclosure(root, batch, repo, commit, previous_public_commit):
               'timestamp_basis': 'Server pushed_at sampled against the exact public branch commit; no author-date or discovery-priority inference.',
               'release_url': None, 'doi': None, 'reproducibility_level': 'evidence_inspection'})
         seal(candidate, sources)
-    if planned:
-        write(folder / 'publication-receipt.json', {'batch': batch, 'records': [r['id'] for r in records],
-              'record_count': len(records), 'first_disclosure_commit': commit,
-              'github_pushed_at_observed': repository['pushed_at'], 'release_url': None,
-              'reproducibility_level': 'evidence_inspection'})
+    if planned or amended:
+        receipt = {'batch': batch, 'records': [r['id'] for r in records],
+                   'record_count': len(records), 'first_disclosure_commit': commit,
+                   'github_pushed_at_observed': repository['pushed_at'], 'release_url': None,
+                   'reproducibility_level': 'evidence_inspection'}
+        if amended:
+            receipt.update(disclosure_kind='amended_versions',
+                           disclosed_versions={r['id']: r['version'] for r in amended})
+        write(receipt_path, receipt)
         write(root / 'catalogue.json', json.loads(catalogue.index_bytes(validate_records(root, False))))
-    return {'status': 'recorded', 'updated_records': len(planned)}
+    return {'status': 'recorded', 'updated_records': len(planned) + len(amended)}
 
 
 def record_release(root, batch, repo, tag, certificate_path):
@@ -326,6 +353,8 @@ def record_release(root, batch, repo, tag, certificate_path):
     locked = {r['id']: r for r in manifest['records']}
     if set(locked) != {r['id'] for r in records}:
         raise ValueError('Release does not cover exactly this selected batch')
+    if (folder / 'release-manifest.json').exists() and load(folder / 'release-manifest.json') != manifest:
+        raise ValueError('Released batch ledger is immutable; release amendments as a new batch')
     planned = []
     for record in records:
         if record['publication']['state'] == 'draft' or not record['publication']['first_public_utc']:
@@ -357,6 +386,9 @@ def record_release(root, batch, repo, tag, certificate_path):
         record['history'].append({'date': datetime.now(timezone.utc).date().isoformat(), 'version': record['version'],
                                   'change': 'Record immutable batch release receipt; scientific evidence unchanged.'})
         receipt = load(candidate / 'publication-receipt.json')
+        if receipt.get('release_url') and receipt['release_url'] != metadata['html_url']:
+            receipt.setdefault('previous_releases', []).append(
+                {k: receipt[k] for k in PRIOR_RELEASE_KEYS if k in receipt})
         receipt.update(release_url=metadata['html_url'], release_published_utc=metadata['published_at'],
                        release_immutable=True, release_source_commit=manifest['source_commit'],
                        locked_dossier_version=locked[record['id']]['version'], release_api_source=metadata_url)

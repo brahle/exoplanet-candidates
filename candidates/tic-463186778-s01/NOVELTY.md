@@ -14,7 +14,7 @@ Difference-image centroids (LEO-vetter PRF fits, from the co-aperture signal tic
 
 No fainter star near the centroid can supply the flux deficit, and the target positions show no significant deficit. Period differs from the published binary by 9.3e-06 (fractional); the epoch agrees within 0.005 transit durations, and all 29 saved event centres fall within 0.13 durations of the published ephemeris (no published ephemeris errors, so not uncertainty-qualified).
 
-Assessment: **false positive, eclipse on another star.** Earlier assessment, novelty, measurements and first public disclosure are preserved in [the review record](evidence/source-attribution.json).
+Assessment: **false positive, eclipse on another star.** Measurements and first public disclosure are unchanged. Version 0.2.3 is archived unchanged in [evidence/prior-v0.2.3](evidence/prior-v0.2.3/README.md); the [review record](evidence/source-attribution.json) keeps its assessment and novelty. Amendment ledger: batch `source-attribution-2026-12-09`.
 
 ## Earlier dated checks (superseded current status)
 
