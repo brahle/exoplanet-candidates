@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "verification_kind": "public_evidence_inspection",
+  "checked_utc": "2026-12-22T11:04:28.275912+00:00",
+  "http_authentication": "none",
+  "release_url": "https://github.com/brahle/exoplanet-candidates/releases/tag/source-attribution-2026-12-09-v0.1.0",
+  "release_published_utc": "2026-12-22T11:03:43Z",
+  "source_commit": "78b83b64fbd866821e0ec4b935b7f8c1845ecee0",
+  "archive_sha256": "8c4d68ab1d25e29e0624e1430febb908dedb027bc291f6838bc3938f5f66afa7",
+  "selected_records_verified": 1,
+  "total_dossiers_validated": 4,
+  "package_format": "batch-evidence-v2",
+  "source_catalogue_count": 463,
+  "public_input_urls": [
+    "https://api.github.com/repos/brahle/exoplanet-candidates/releases/tags/source-attribution-2026-12-09-v0.1.0",
+    "https://github.com/brahle/exoplanet-candidates/releases/download/source-attribution-2026-12-09-v0.1.0/release-manifest.json",
+    "https://github.com/brahle/exoplanet-candidates/releases/download/source-attribution-2026-12-09-v0.1.0/source-attribution-2026-12-09-v0.1.0-evidence.tar.gz"
+  ],
+  "checks": [
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--frozen",
+        "--offline"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "python",
+        "scripts/catalogue.py",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "limits": [
+    "Exported evidence integrity only; no numerical rerun or scientific validity certificate.",
+    "Catalogue nonmatches do not establish discovery priority."
+  ]
+}
